@@ -1,0 +1,25 @@
+# Files of the built site are served directly; everything else (/api, /uploads, /admin, page addresses) goes to Node.
+PassengerAppRoot __HOME__/syscan-app
+PassengerAppType node
+PassengerNodejs /opt/alt/alt-nodejs22/root/bin/node
+PassengerStartupFile app.cjs
+PassengerBaseURI /
+PassengerRestartDir __HOME__/syscan-app/tmp
+
+Options -MultiViews -Indexes
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.syscan\.ca$ [NC]
+RewriteRule ^(.*)$ https://syscan.ca/$1 [R=301,L]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

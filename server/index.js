@@ -49,8 +49,10 @@ function limit(max, minutes) {
   const hits = new Map();
   setInterval(() => hits.clear(), minutes * 60_000).unref();
   return (req, res, next) => {
-    const n = (hits.get(req.ip) ?? 0) + 1;
-    hits.set(req.ip, n);
+    // Behind a host's proxy the visitor's address is the last one it added to X-Forwarded-For.
+    const who = req.get("x-forwarded-for")?.split(",").pop().trim() || req.socket.remoteAddress || "all";
+    const n = (hits.get(who) ?? 0) + 1;
+    hits.set(who, n);
     if (n > max) return res.status(429).json({ message: "Too many attempts. Please wait a few minutes." });
     next();
   };
@@ -98,7 +100,7 @@ api.post("/login", limit(10, 15), json, route(async (req, res) => {
   const token = crypto.randomBytes(32).toString("hex");
   await query("DELETE FROM sessions WHERE expires < ?", [Date.now()]);
   await query("INSERT INTO sessions (token, email, expires) VALUES (?, ?, ?)", [sha(token), user.email, Date.now() + 7 * 864e5]);
-  res.cookie("studio", token, { httpOnly: true, sameSite: "strict", secure: req.secure, maxAge: 7 * 864e5 });
+  res.cookie("studio", token, { httpOnly: true, sameSite: "strict", secure: req.secure || req.get("x-forwarded-proto") === "https" || process.env.SECURE_COOKIES === "1", maxAge: 7 * 864e5 });
   res.json({ email: user.email });
 }));
 api.get("/me", route(async (req, res) => res.json((await session(req)) ?? { email: null })));
@@ -184,7 +186,8 @@ admin.put("/settings", json, route(async (req, res) => {
 // SVG is left out on purpose: it can carry scripts.
 const TYPES = { ".png": "89504e47", ".jpg": "ffd8ff", ".jpeg": "ffd8ff", ".gif": "47494638", ".webp": "52494646", ".pdf": "25504446", ".mp4": null };
 admin.get("/media", route(async (_req, res) => res.json(await query("SELECT id, name, url, size FROM media ORDER BY created DESC"))));
-admin.post("/media", express.raw({ type: "application/octet-stream", limit: "25mb" }), route(async (req, res) => {
+// PUT, because some hosting CDNs refuse a POST whose address ends like an image file.
+admin.put("/media", express.raw({ type: "application/octet-stream", limit: "25mb" }), route(async (req, res) => {
   const name = path.basename(String(req.query.name ?? "")).slice(-150);
   const ext = path.extname(name).toLowerCase();
   const magic = TYPES[ext];

@@ -10,4 +10,4 @@ export async function api(url, { method = "GET", body, raw } = {}) {
   return data;
 }
 
-export const uploadFile = (file) => api(`/admin/media?name=${encodeURIComponent(file.name)}`, { method: "POST", raw: file });
+export const uploadFile = (file) => api(`/admin/media?name=${encodeURIComponent(file.name)}`, { method: "PUT", raw: file });
