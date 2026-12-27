@@ -1,0 +1,79 @@
+/* Scroll story: a tall section whose stage stays on screen while the app is built. */
+.as { height: 520vh; background: radial-gradient(50rem 40rem at 75% 50%, var(--color-glow), transparent 70%), var(--color-ink); }
+.as-stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; padding: 6rem max(1.25rem, calc((100% - 80rem) / 2)) 2rem; }
+
+.as-steps { display: grid; margin-top: 1.5rem; list-style: none; padding: 0; }
+.as-step { grid-area: 1 / 1; max-width: 30rem; }
+.as-step b { display: block; margin-bottom: .75rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ember); }
+.page .as-step h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; }
+.as-progress { display: flex; gap: .4rem; margin-top: 2rem; max-width: 22rem; }
+.as-progress span { flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--color-fg) 15%, transparent); }
+.as-progress i { display: block; height: 100%; background: var(--color-red); transform-origin: left; }
+
+.as-scene { --h: min(68svh, 37rem); position: relative; display: grid; place-items: center; perspective: 1400px; font-size: calc(var(--h) / 40); }
+.as-phone { position: relative; width: calc(var(--h) * .49); height: var(--h); transform-style: preserve-3d; }
+.as-body { position: absolute; inset: 0; border-radius: 3.4em; background: var(--color-coal); border: .35em solid color-mix(in srgb, var(--color-fg) 28%, var(--color-coal)); box-shadow: 0 3em 6em -2.5em var(--color-red), 0 0 0 1px color-mix(in srgb, var(--color-fg) 15%, transparent); }
+.as-notch { position: absolute; top: .8em; left: 50%; width: 6em; height: 1.7em; margin-left: -3em; border-radius: 2em; background: #000; }
+.as-screen { position: absolute; inset: .8em; transform-style: preserve-3d; transform: translateZ(1px); }
+.as-layer { position: absolute; left: .4em; right: .4em; line-height: 1.3; color: var(--color-fg); }
+.as-layer strong { display: block; font-size: 1.05em; }
+.as-layer small { display: block; font-size: .8em; color: var(--color-smoke); }
+.as-layer svg { width: 1.3em; height: 1.3em; flex: none; }
+
+.as-wire { inset: 0 .4em; opacity: 0; }
+.as-wire span { position: absolute; left: .4em; right: .4em; border: 1.5px dashed var(--color-ember); border-radius: 1em; background: color-mix(in srgb, var(--color-red) 6%, transparent); }
+
+.as-top { top: 8.5%; padding: 0 .8em; }
+.as-top strong { font-size: 1.5em; }
+.as-top svg { position: absolute; right: .8em; top: .5em; }
+.as-search { top: 18%; display: flex; align-items: center; gap: .6em; height: 7%; padding: 0 1em; border-radius: 1em; background: var(--color-panel); color: var(--color-smoke); font-size: .9em; }
+.as-tabs { bottom: 2%; display: flex; justify-content: space-around; align-items: center; height: 8%; border-radius: 2em; background: var(--color-panel); color: var(--color-smoke); }
+.as-tabs .as-on { color: var(--color-ember); }
+.as-feature { top: 27.5%; height: 24%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: .35em; padding: 1.2em; border-radius: 1.4em; background: linear-gradient(135deg, #f5121f, #6d030a); color: #fff; box-shadow: 0 1.2em 2em -1em #000a; }
+.as-feature small { color: #ffd5d7; }
+.as-feature strong { font-size: 1.35em; }
+.as-feature em, .as-row em { font-style: normal; font-weight: 700; font-size: .8em; border-radius: 2em; padding: .25em .8em; }
+.as-feature em { background: #fff; color: #8f040b; }
+.as-row { display: flex; align-items: center; gap: .8em; height: 10%; padding: 0 .8em; border-radius: 1.1em; background: var(--color-panel); box-shadow: 0 1em 1.6em -1.2em #000; }
+.as-row--0 { top: 54%; }
+.as-row--1 { top: 65.5%; }
+.as-row i, .as-toast i { display: grid; place-items: center; width: 2.4em; height: 2.4em; flex: none; border-radius: .8em; background: color-mix(in srgb, var(--color-red) 18%, transparent); color: var(--color-ember); }
+.as-row em { margin-left: auto; border: 1px solid color-mix(in srgb, var(--color-red) 55%, transparent); color: var(--color-ember); }
+.as-button { bottom: 12%; height: 7.5%; display: grid; place-items: center; overflow: hidden; border-radius: 2em; background: var(--color-red); color: #fff; font-weight: 700; box-shadow: 0 1em 2em -.8em var(--color-red); }
+.as-ripple { position: absolute; width: 4em; height: 4em; border-radius: 50%; background: #fff6; opacity: 0; }
+.as-toast { top: 6%; display: flex; align-items: center; gap: .8em; padding: .8em; border-radius: 1.4em; background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--color-red) 45%, transparent); box-shadow: 0 1.5em 2.5em -1em #000b; }
+
+.as-swatches { position: absolute; right: 4%; top: 30%; display: grid; gap: 1em; }
+.as-swatch { width: 2.6em; height: 2.6em; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--color-fg) 35%, transparent); opacity: 0; }
+.as-badges { position: absolute; left: 0; bottom: 12%; display: grid; gap: .8em; }
+.as-badge { padding: .5em 1.2em; border-radius: 2em; border: 1px solid var(--color-red); background: var(--color-panel); font-weight: 700; opacity: 0; }
+
+@media (max-width: 1023px) {
+  .as-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; gap: 1rem; padding-top: 5.5rem; }
+  .page .as-text h2 { font-size: 1.5rem; }
+  .as-steps { margin-top: .5rem; }
+  .as-step b { margin-bottom: .25rem; }
+  .page .as-step h3 { font-size: 1.1rem; }
+  .page .as-step p { font-size: .88rem; line-height: 1.55; }
+  .as-progress { margin-top: .75rem; }
+  .as-scene { --h: min(48svh, 30rem); }
+  .as-swatches { right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as { height: auto; }
+  .as-stage { position: static; height: auto; overflow: visible; padding-block: 4rem; }
+  .as-steps { gap: 1.5rem; }
+  .as-step { grid-area: auto; }
+  .as-progress, .as-wire { display: none; }
+  .as-toast { display: none; }
+  .as-badge { opacity: 1; }
+}
+
+/* Editor preview: the finished picture and every step, without scrolling. */
+.as.as-static { height: auto; }
+.as-static .as-stage { position: static; height: auto; overflow: visible; padding-block: 4rem; }
+.as-static .as-steps { gap: 1.5rem; }
+.as-static .as-step { grid-area: auto; }
+.as-static .as-progress, .as-static .as-wire, .as-static .as-toast { display: none; }
+.as-static .as-badge, .as-static .as-wire { opacity: 1; }

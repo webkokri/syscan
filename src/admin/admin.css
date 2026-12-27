@@ -1,0 +1,63 @@
+/* Studio CMS. Everything is scoped so none of it leaks into the editor's page preview. */
+.studio { min-height: 100vh; background: #0a0a0c; color: #f4f4f5; font-size: .92rem; }
+.studio h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 1.25rem; }
+.studio h2 { font-weight: 700; margin-bottom: .75rem; }
+.studio small { display: block; color: #8b8b94; }
+.studio label { display: grid; gap: .35rem; margin-bottom: .9rem; font-weight: 600; }
+.studio input:not([type=color]), .studio textarea { width: 100%; padding: .55rem .7rem; border: 1px solid #2c2c33; border-radius: .5rem; background: #101013; color: inherit; font-weight: 400; }
+.studio-login { display: grid; place-items: center; padding: 1rem; }
+.studio-login form { width: min(100%, 22rem); }
+.studio-frame { display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+.studio aside { display: flex; flex-direction: column; gap: .25rem; padding: 1.25rem .75rem; border-right: 1px solid #222228; }
+.studio aside strong { padding: 0 .6rem 1rem; font-size: 1.05rem; }
+.studio aside a, .studio aside button { padding: .55rem .6rem; border-radius: .5rem; text-align: left; cursor: pointer; }
+.studio aside a.active, .studio aside a:hover, .studio aside button:hover { background: #1b1b20; }
+.studio aside a.active { box-shadow: inset 3px 0 0 #e50914; }
+.studio-main { padding: 2rem clamp(1rem, 4vw, 3rem); max-width: 68rem; width: 100%; }
+.studio-card { display: block; padding: 1.25rem; margin-bottom: 1.25rem; border: 1px solid #222228; border-radius: .8rem; background: #131317; }
+.studio-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: .75rem; }
+.studio-row label, .studio .studio-row input { flex: 1 1 11rem; width: auto; margin: 0; }
+.studio-btn { display: inline-block; padding: .45rem .9rem; border: 1px solid #34343c; border-radius: .5rem; font-weight: 600; cursor: pointer; }
+.studio-btn:hover { border-color: #71717a; }
+.studio-btn:disabled { opacity: .4; }
+.studio-btn--main { background: #e50914; border-color: #e50914; color: #fff; }
+.studio-error { color: #ff6b6f; margin-bottom: 1rem; }
+.studio table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+.studio th, .studio td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid #222228; vertical-align: middle; }
+.studio-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.studio-media { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1rem; }
+.studio-media img, .studio-media figure > div { width: 100%; height: 8rem; object-fit: cover; border-radius: .5rem; display: grid; place-items: center; background: #0a0a0c; }
+.studio-media figcaption { margin: .5rem 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.studio-media button { margin-right: .35rem; font-size: .8rem; }
+.studio summary { cursor: pointer; }
+.studio dl div { padding: .5rem 0; border-bottom: 1px solid #222228; }
+.studio dt { color: #8b8b94; font-size: .8rem; }
+.studio dd { white-space: pre-wrap; }
+@media (max-width: 760px) {
+  .studio-frame { grid-template-columns: 1fr; }
+  .studio aside { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #222228; }
+  .studio aside strong { width: 100%; padding-bottom: .25rem; }
+  .studio td small { word-break: break-all; }
+}
+
+/* The visual editor is light, like Elementor's, around the real page. */
+.studio-editor { height: 100vh; color: #18181b; }
+.studio-status { font-size: .8rem; color: #52525b; }
+.studio-editor header a, .studio-editor header select { font-size: .85rem; font-weight: 600; }
+.studio-editor header select { width: auto; max-width: 8rem; }
+.f-field { display: grid; gap: .3rem; margin-bottom: .75rem; font-size: .8rem; }
+.f-field textarea, .f-media input { width: 100%; padding: .4rem .5rem; border: 1px solid #d4d4d8; border-radius: .35rem; font-size: .85rem; background: #fff; color: #18181b; }
+.f-media { display: grid; gap: .4rem; }
+.f-media > img { max-height: 7rem; border-radius: .35rem; }
+.f-media > div { display: flex; flex-wrap: wrap; gap: .35rem; }
+.f-btn { padding: .25rem .6rem; border: 1px solid #d4d4d8; border-radius: .35rem; font-size: .78rem; cursor: pointer; }
+.f-media .f-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-height: 14rem; overflow: auto; }
+.f-grid button { border: 1px solid #d4d4d8; border-radius: .3rem; overflow: hidden; font-size: .7rem; cursor: pointer; }
+.f-grid img { width: 100%; height: 4rem; object-fit: cover; }
+.f-color { display: flex; gap: .5rem; align-items: center; }
+.f-error { color: #b91c1c; }
+.f-item { margin-bottom: .5rem; padding: .5rem; border: 1px solid #e4e4e7; border-radius: .4rem; }
+.f-item > summary { display: flex; gap: .4rem; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.f-item > summary span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.f-item > summary button { font-size: .7rem; color: #b91c1c; cursor: pointer; }
+.f-item[open] > summary { margin-bottom: .6rem; }

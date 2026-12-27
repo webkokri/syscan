@@ -1,0 +1,21 @@
+/* Blocks added in the visual editor. */
+.cms-box { padding-inline: 1.25rem; }
+.cms-space-none { padding-block: 0; }
+.cms-space-s { padding-block: .6rem; }
+.cms-space-m { padding-block: 2.5rem; }
+.cms-space-l { padding-block: 5rem; }
+.cms-w-wide { max-width: 80rem; margin-inline: auto; }
+.cms-w-narrow { max-width: 46rem; margin-inline: auto; }
+.cms-box:has(> .cms-w-full) { padding-inline: 0; }
+/* Keep a new page's first block clear of the fixed header. */
+.page > .cms-box:first-child { padding-top: 7rem; }
+.cms-columns { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .cms-columns { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); } }
+.cms-columns .cms-box { padding-inline: 0; }
+.cms-row { display: flex; }
+.cms-p { margin-bottom: 1rem; white-space: pre-line; }
+.cms-hr { border-color: color-mix(in srgb, var(--color-fg) 15%, transparent); }
+.cms-video { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 1rem; }
+.cms-empty { padding: 2rem; text-align: center; border: 2px dashed color-mix(in srgb, var(--color-fg) 25%, transparent); border-radius: 1rem; color: var(--color-smoke); }
+@media (max-width: 799px) { .cms-hide-mobile { display: none; } }
+@media (min-width: 800px) { .cms-hide-desktop { display: none; } }
